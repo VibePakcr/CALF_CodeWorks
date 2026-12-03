@@ -1,0 +1,12 @@
+.DS_Store
+*.dmg
+*.tar.gz
+*.zip
+*.deb
+*.msi
+*.exe
+*.gguf
+*.key
+*.pem
+*.p12
+.env

@@ -1,0 +1,36 @@
+{
+  "schema": "calf.extension.v2",
+  "id": "org.example.strict-rust-rules",
+  "name": "Strict Rust Rules",
+  "version": "1.0.0",
+  "author": "Example SDK Author",
+  "category": "diagnostics",
+  "description": "Declarative Tier 1 rules for detecting unwrap/expect/todo patterns in Rust files.",
+  "activationEvents": ["onLanguage:rust"],
+  "capabilities": ["ui:declarative"],
+  "netAllowlist": [],
+  "diagnosticRules": [
+    {
+      "id": "no-unwrap",
+      "languages": ["rust"],
+      "severity": "warning",
+      "pattern": "\\.unwrap\\(",
+      "message": "Prefer explicit error handling or '?' over unwrap()."
+    },
+    {
+      "id": "no-todo-macro",
+      "languages": ["rust"],
+      "severity": "warning",
+      "pattern": "\\btodo!\\(",
+      "message": "Unfinished todo!() macro present."
+    }
+  ],
+  "commands": [
+    {
+      "id": "insert-result-helper",
+      "label": "Insert Result Helper Comment",
+      "languages": ["rust"],
+      "template": "// Reviewed error propagation path\n"
+    }
+  ]
+}

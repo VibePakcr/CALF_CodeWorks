@@ -1,0 +1,24 @@
+{
+  "schema": "calf.extension.v2",
+  "id": "org.example.wasm-formatter",
+  "name": "Deterministic Wasm Formatter",
+  "version": "1.0.0",
+  "author": "Example SDK Author",
+  "category": "formatter",
+  "description": "Zone 3 Zero-JIT Wasm extension executing against calf:codeworks@1.0.0 and emitting Diff Proposal Gate changes.",
+  "activationEvents": ["onCommand:format-document"],
+  "capabilities": ["fs:read:workspace", "fs:write:proposal", "ui:declarative"],
+  "netAllowlist": [],
+  "runtime": {
+    "tier": 2,
+    "engine": "pulley-zero-jit",
+    "wasmEntry": "dist/formatter.wasm",
+    "witWorld": "calf:codeworks@1.0.0",
+    "fuelLimit": 1000000,
+    "memoryLimitMb": 32,
+    "idleUnloadMs": 15000
+  },
+  "signature": {
+    "trustScope": "THIRD_PARTY_REGISTRY_COUNTERSIGNED"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "calf.extension.v2",
+  "id": "org.example.custom-lsp-mcp",
+  "name": "Custom Language and MCP Bridge",
+  "version": "1.0.0",
+  "author": "Example SDK Author",
+  "category": "language-bridge",
+  "description": "Tier 3 OS-sandboxed LSP and MCP stdio bridge pinned per platform by executable SHA-256.",
+  "activationEvents": ["onLanguage:rust", "onWorkspaceContains:Cargo.toml"],
+  "capabilities": ["process:lsp-stdio", "process:mcp-stdio"],
+  "netAllowlist": [],
+  "protocolBridges": [
+    {
+      "kind": "lsp",
+      "languages": ["rust"],
+      "command": "my-lsp",
+      "args": ["--stdio"],
+      "sandbox": "plugin-zero-net",
+      "targets": {
+        "darwin-arm64": {
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "linux-x86_64": {
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "win32-x64": {
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      }
+    }
+  ],
+  "signature": {
+    "trustScope": "ENTERPRISE_CUSTOMER_ROOT"
+  }
+}

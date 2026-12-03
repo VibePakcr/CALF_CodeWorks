@@ -1,0 +1,146 @@
+package calf:codeworks@1.0.0;
+
+/// Read-only workspace inspection and host-mediated diff proposal gate.
+/// Direct filesystem writes are never exposed to plugins.
+interface host-workspace {
+  record text-slice {
+    path: string,
+    start-line: u32,
+    end-line: u32,
+    content: string,
+    truncated: bool,
+  }
+
+  record buffer-snapshot {
+    path: string,
+    language-id: string,
+    version: u64,
+    content: string,
+  }
+
+  record diff-hunk {
+    old-start: u32,
+    old-lines: u32,
+    new-start: u32,
+    new-lines: u32,
+    patch: string,
+  }
+
+  record diff-proposal {
+    proposal-id: string,
+    path: string,
+    base-sha256: string,
+    reason: string,
+    hunks: list<diff-hunk>,
+  }
+
+  record diff-receipt {
+    proposal-id: string,
+    accepted-for-review: bool,
+    detail: string,
+  }
+
+  /// Reads a bounded UTF-8 slice under approved workspace roots.
+  read-file: func(path: string, start-line: u32, max-bytes: u32) -> result<text-slice, string>;
+
+  /// Reads the active editor buffer snapshot if open in the workbench.
+  read-buffer: func(path: string) -> result<buffer-snapshot, string>;
+
+  /// Submits a diff proposal to the host Diff Proposal Gate for human review.
+  propose-diff: func(proposal: diff-proposal) -> result<diff-receipt, string>;
+}
+
+/// Host-brokered outbound HTTPS requests strictly scoped to netAllowlist and pinned trust roots.
+interface host-http {
+  record http-header {
+    name: string,
+    value: string,
+  }
+
+  record http-request {
+    method: string,
+    url: string,
+    headers: list<http-header>,
+    body-utf8: option<string>,
+    timeout-ms: u32,
+  }
+
+  record http-response {
+    status: u16,
+    headers: list<http-header>,
+    body-utf8: string,
+    truncated: bool,
+  }
+
+  request-allowlisted: func(req: http-request) -> result<http-response, string>;
+}
+
+/// Declarative UI nodes rendered safely via DOM APIs (zero HTML string injection).
+interface host-ui {
+  enum tone {
+    neutral,
+    info,
+    ok,
+    warn,
+    danger,
+  }
+
+  record key-value {
+    key: string,
+    value: string,
+  }
+
+  record table-column {
+    id: string,
+    label: string,
+  }
+
+  record table-row {
+    cells: list<string>,
+  }
+
+  record tree-node {
+    id: string,
+    label: string,
+    detail: option<string>,
+    children-ids: list<string>,
+  }
+
+  record status-badge {
+    label: string,
+    level: tone,
+    detail: option<string>,
+  }
+
+  record diff-summary {
+    path: string,
+    added-lines: u32,
+    removed-lines: u32,
+    summary: string,
+  }
+
+  variant panel-node {
+    tree(list<tree-node>),
+    table(tuple<list<table-column>, list<table-row>>),
+    badge(status-badge),
+    diff(diff-summary),
+    metrics(list<key-value>),
+  }
+
+  record panel-document {
+    panel-id: string,
+    title: string,
+    nodes: list<panel-node>,
+  }
+
+  render-panel: func(doc: panel-document) -> result<_, string>;
+}
+
+world plugin {
+  import host-workspace;
+  import host-http;
+  import host-ui;
+
+  /// Invokes an exported deterministic command on JSON-encoded arguments under host fuel and memory limits.
+  export invoke: func(command: string, args-json: string) -> result<string, string>;
+}
