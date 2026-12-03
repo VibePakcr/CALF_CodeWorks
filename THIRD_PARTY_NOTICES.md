@@ -1,32 +1,34 @@
 # Third-Party Open Source Software Notices
 
-이 문서는 `CALF CodeWorks` 배포 바이너리(`core`, `local-llm`)에 포함된 서드파티 오픈소스 의존성 및 라이선스 고지 사항입니다.
+**English** | [한국어](THIRD_PARTY_NOTICES.ko.md)
+
+This document lists third-party open-source software dependencies and model license notices included in `CALF CodeWorks` release binaries (`core`, `local-llm`).
 
 ---
 
-## 1. 웹 IDE / JavaScript 계층
+## 1. Web IDE / JavaScript Layer
 
-- **서드파티 `npm` 런타임 의존성**: `0`개
-- **외부 UI 번들러 / 프레임워크**: 없음 (순수 HTML/CSS/ESM 구현)
+- **Third-party `npm` runtime dependencies**: `0`
+- **External UI bundlers / frameworks**: None (pure HTML/CSS/ESM implementation)
 
 ---
 
 ## 2. Core Edition (`core`, Vanilla Minimal-TCB)
 
-Core 에디션 바이너리에는 다음 Rust 오픈소스 크레이트가 정적 링크됩니다(Gemma 3 1B 모델 가중치 및 `llama.cpp`/`ggml`은 포함되지 않음).
+Core edition binaries statically link the following Rust open-source crates (Gemma 3 1B weights and `llama.cpp`/`ggml` are not included):
 
 ### 2.1 `calf-codeworks`
-- **직접 의존 크레이트**:
+- **Direct crate dependencies**:
   - `base64` (`=0.22.1`) — `MIT OR Apache-2.0`
   - `libc` (`=0.2.186`) — `MIT OR Apache-2.0`
   - `regex` (`=1.13.1`) — `MIT OR Apache-2.0`
-  - `ring` (`=0.17.14`) — `Apache-2.0 AND ISC` (BoringSSL 유래 어셈블리 포함)
+  - `ring` (`=0.17.14`) — `Apache-2.0 AND ISC` (includes BoringSSL-derived assembly)
   - `serde` (`=1.0.228`) — `MIT OR Apache-2.0`
   - `serde_json` (`=1.0.150`) — `MIT OR Apache-2.0`
-- **`Cargo.lock` 전이 의존성 포함 전체 외부 크레이트**: `67`개 (`MIT`, `Apache-2.0`, `BSD-3-Clause`, `ISC`, `Unlicense`, `Unicode-3.0`, 선택적 이중/삼중 라이선스 등)
+- **Total external crates in `Cargo.lock` including transitive dependencies**: `67` (`MIT`, `Apache-2.0`, `BSD-3-Clause`, `ISC`, `Unlicense`, `Unicode-3.0`, and dual/triple-licensed crates)
 
 ### 2.2 `calf-govctl` / `cwext` (`calf-governance-core`)
-- **직접 의존 크레이트**:
+- **Direct crate dependencies**:
   - `base64` (`=0.22.1`) — `MIT OR Apache-2.0`
   - `curve25519-dalek` (`=4.1.3`) — `BSD-3-Clause`
   - `fips203` (`=0.5.0`, `ml-kem-1024`) — `MIT OR Apache-2.0`
@@ -38,34 +40,34 @@ Core 에디션 바이너리에는 다음 Rust 오픈소스 크레이트가 정�
   - `sha2` (`=0.10.9`) — `MIT OR Apache-2.0`
   - `sha3` (`=0.10.9`) — `MIT OR Apache-2.0`
   - `zeroize` (`=1.9.2`) — `Apache-2.0 OR MIT`
-- **`Cargo.lock` 전이 의존성 포함 전체 외부 크레이트**: `63`개
+- **Total external crates in `Cargo.lock` including transitive dependencies**: `63`
 
 ### 2.3 `calf-wasm-host`
-- **직접 의존 크레이트**:
+- **Direct crate dependencies**:
   - `base64` (`=0.22.1`) — `MIT OR Apache-2.0`
   - `serde` (`=1.0.228`) — `MIT OR Apache-2.0`
   - `serde_json` (`=1.0.150`) — `MIT OR Apache-2.0`
-- **`Cargo.lock` 전이 의존성 포함 전체 외부 크레이트**: `25`개 (`0` JIT 순수 Rust Wasm MVP 인터프리터, `wasmtime`/`cranelift` 미포함)
+- **Total external crates in `Cargo.lock` including transitive dependencies**: `25` (zero-JIT pure-Rust Wasm MVP interpreter; does not include `wasmtime` or `cranelift`)
 
 ### 2.4 `codeworks-count`
-- **직접 의존 크레이트**: `regex` (`=1.12.4`), `serde_json` (`=1.0.150`) — `MIT OR Apache-2.0` (`Cargo.lock` 외부 `15`개)
+- **Direct crate dependencies**: `regex` (`=1.12.4`), `serde_json` (`=1.0.150`) — `MIT OR Apache-2.0` (`15` external crates in `Cargo.lock`)
 
 ---
 
-## 3. Local-LLM Edition (`local-llm`) 추가 구성 요소
+## 3. Additional Components in Local-LLM Edition (`local-llm`)
 
-Local-LLM 에디션에는 Core 구성 외에 다음 오픈소스 추론 엔진과 모델 가중치가 추가됩니다.
+In addition to the Core components, the Local-LLM edition includes the following inference engine and model weights:
 
 1. **`llama.cpp` / `ggml`**
-   - 플랫폼별 동적 라이브러리: macOS(`libllama*.dylib`, `libggml*.dylib`), Linux(`libllama.so*`, `libggml*.so*`), Windows(`llama.dll`, `ggml*.dll`)
+   - Platform shared libraries: macOS (`libllama*.dylib`, `libggml*.dylib`), Linux (`libllama.so*`, `libggml*.so*`), Windows (`llama.dll`, `ggml*.dll`)
    - License: `MIT`
-2. **Gemma 3 1B IT (`Q4_0`) 모델 가중치 (`.gguf`, 봉인 번들 포함)**
+2. **Gemma 3 1B IT (`Q4_0`) Model Weights (`.gguf`, inside sealed bundle)**
    - License / Terms: Google **Gemma Terms of Use** (<https://ai.google.dev/gemma/terms>)
-   - 오픈소스 Rust/MIT 코드와 별도 모델 약관이 적용되며, Gemma 3 모델 가중치가 제외된 패키지가 필요한 경우 Vanilla Core 에디션(`CodeWorks-Core-*`)을 사용할 수 있습니다.
+   - Model terms are separate from the open-source Rust/MIT components. Environments requiring packages without Gemma 3 model weights should use the Vanilla Core edition (`CodeWorks-Core-*`).
 
 ---
 
-## 4. 재배포 및 감사 확인 사항
+## 4. Redistribution & Audit Notes
 
-- `ring`, `curve25519-dalek`, `fips203`/`fips204`, `serde`/`serde_json`/`regex`/`base64` 등 정적 링크 크레이트의 저작권·라이선스 고지는 바이너리 배포 시 함께 유지해야 합니다.
-- `Local-LLM` 에디션 재배포 시에는 `llama.cpp` `MIT` 고지와 Google **Gemma Terms of Use**를 분리해 고지해야 합니다.
+- Copyright and license notices for statically linked crates (`ring`, `curve25519-dalek`, `fips203`/`fips204`, `serde`, `serde_json`, `regex`, `base64`, etc.) must remain alongside binary distributions.
+- Redistributors of the `Local-LLM` edition must preserve both the `llama.cpp` `MIT` notice and the Google **Gemma Terms of Use** notice separately.
