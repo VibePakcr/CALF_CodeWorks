@@ -40,18 +40,18 @@
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 공증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Core-1.9.26-macos-arm64.dmg` | 28.5 MiB (`29,856,102` B) | `580fb6a9ff648a38e67dd41336cf18a7c91154e30fbfbf98dcfa0914e9cdbf66` | Developer ID signed, Apple notarized & stapled |
-| **Linux** (`x86_64`) | `CodeWorks-Core-1.9.26-linux-x86_64.tar.gz` | 25.8 MiB (`27,070,892` B) | `ac1841512b7d59629ae63cc4f30a7a5fb00fd5c1d55abce575c7cb4d7109f504` | Unsigned archive (PQC-anchored release manifest) |
-| **Windows** (`x86_64`) | `CodeWorks-Core-1.9.26-windows-x86_64.zip` | 25.9 MiB (`27,145,703` B) | `68714bcb66906ed4855f7a68fdca7a59c95af9d407b899ddd6ae25bbb632ef77` | Authenticode unsigned (PE W^X & CFG verified) |
+| **macOS** (`arm64`) | `CodeWorks-Core-1.9.26-macos-arm64.dmg` | 28.5 MiB (`29,936,399` B) | `246c1ee592ddb4d2953aa21f31ad96519ef5c4e0623a4eb052bd254c964e0a83` | Developer ID signed, Apple notarized & stapled |
+| **Linux** (`x86_64`) | `CodeWorks-Core-1.9.26-linux-x86_64.tar.gz` | 25.8 MiB (`27,071,009` B) | `dd9174584e85fb91a01b952c5b39c4b9db3572ead632f512bfd314cba861c8df` | Unsigned archive (PQC-anchored release manifest) |
+| **Windows** (`x86_64`) | `CodeWorks-Core-1.9.26-windows-x86_64.zip` | 25.9 MiB (`27,145,762` B) | `b7e02b06918b9858172a52f330f8d16ea15b0289bf1fe27dbe027316eed46f6a` | Authenticode unsigned (PE W^X & CFG verified) |
 
 ### 2) Local-LLM (`local-llm` — Gemma 3 1B IT `Q4_0` + `calf-infer` 내장)
 별도 모델 다운로드 없이 즉시 오프라인 추론이 가능하도록 봉인된 `Gemma 3 1B IT (Q4_0)` `.gguf`와 `llama.cpp`/`ggml` 기반 `calf-infer`, CNSA 2.0 하이브리드 모델 팩 서명 검증이 포함되어 있습니다.
 
 | OS / 아키텍처 | 파일명 | 크기 | SHA-256 | 서명 · 공증 상태 |
 |---|---|---|---|---|
-| **macOS** (`arm64`) | `CodeWorks-Local-LLM-1.9.26-macos-arm64.dmg` | 882.3 MiB (`925,131,453` B) | `5a1506f5e5691bcea2b12aed7a0acd1c30a917125c8816636d68a76b8adc9093` | Developer ID signed, Apple notarized & stapled (`MTL0`) |
-| **Linux** (`x86_64`) | `CodeWorks-Local-LLM-1.9.26-linux-x86_64.tar.gz` | 833.6 MiB (`874,139,311` B) | `6ffc7efb1ebc82bc90a1773e0eaa48f8f38bfa8309a4dd342d176fe4898873bc` | Unsigned archive (CNSA 2.0 model-pack verified) |
-| **Windows** (`x86_64`) | `CodeWorks-Local-LLM-1.9.26-windows-x86_64.zip` | 828.1 MiB (`868,308,822` B) | `0f655e4bcd81c80d29627c1f0cb52e364df11f993192f18a8a9223fccd214b64` | Authenticode unsigned (PE W^X & CFG + CNSA 2.0 model pack) |
+| **macOS** (`arm64`) | `CodeWorks-Local-LLM-1.9.26-macos-arm64.dmg` | 882.3 MiB (`925,131,560` B) | `884c2eef3eaf82ebe2517367472c97876319d5eb261fdc64d05ea52dd213c5af` | Developer ID signed, Apple notarized & stapled (`MTL0`) |
+| **Linux** (`x86_64`) | `CodeWorks-Local-LLM-1.9.26-linux-x86_64.tar.gz` | 833.6 MiB (`874,139,275` B) | `f57963b9b5a35dcd96527c014c6758475bc69d3db7cd32b5cf7e32c4d564b929` | Unsigned archive (CNSA 2.0 model-pack verified) |
+| **Windows** (`x86_64`) | `CodeWorks-Local-LLM-1.9.26-windows-x86_64.zip` | 826.2 MiB (`866,295,460` B) | `387032413c95bd92388d05f0197ce4ad98e803b25354e60f854210dfd28a64f0` | Authenticode unsigned (PE W^X & CFG + CNSA 2.0 model pack) |
 
 무결성 검증:
 ```sh
